@@ -3,8 +3,7 @@
 
 规则：
   - 默认使用 phone/active-sources.txt；该文件不存在时回退到根目录 all-sources.txt（完整候选池）；
-  - 保留 config 里已有的非仓库源（例如 zip.cm.edu.kg 聚合源），位置在前，enabled 状态不变；
-  - 其后按精选列表原顺序追加源，enabled=true，按 URL 去重；
+  - config 里的 ADDITIONAL_SOURCES 完全按源文件重建（删除源文件中的 URL 也会从 config 移除），全部 enabled=true，按 URL 去重并保持源文件顺序；
   - 其它配置项原样保留；生成结果与原文件一致时不写盘（幂等）。
 
 用法：
@@ -28,7 +27,6 @@ def main():
     ap = argparse.ArgumentParser(description="inject selected sources into phone/config.json")
     ap.add_argument("--sources", default=DEFAULT_SOURCES)
     ap.add_argument("--config", default=os.path.join(REPO_ROOT, "phone", "config.json"))
-    ap.add_argument("--repo-prefix", default=DEFAULT_REPO_PREFIX)
     args = ap.parse_args()
 
     if not os.path.exists(args.sources):
@@ -42,19 +40,13 @@ def main():
         cfg = json.load(f)
 
     existing = cfg.get("ADDITIONAL_SOURCES", []) or []
-    external = [
-        s for s in existing
-        if isinstance(s, dict) and s.get("url") and not str(s["url"]).startswith(args.repo_prefix)
-    ]
+    existing_urls = {
+        str(s.get("url", "")).strip()
+        for s in existing
+        if isinstance(s, dict)
+    }
 
     sources, seen = [], set()
-    for s in external:
-        url = str(s["url"]).strip()
-        if url and url not in seen:
-            seen.add(url)
-            sources.append({"url": url, "enabled": bool(s.get("enabled", True))})
-
-    added = 0
     with open(args.sources, encoding="utf-8") as f:
         for line in f:
             url = line.strip()
@@ -64,12 +56,13 @@ def main():
                 continue
             seen.add(url)
             sources.append({"url": url, "enabled": True})
-            added += 1
 
     if sources == existing:
-        print(f"[inject_sources] ADDITIONAL_SOURCES 无变化（{len(sources)} 个源，精选源全部 enabled）")
+        print(f"[inject_sources] ADDITIONAL_SOURCES 无变化（{len(sources)} 个源，全部 enabled）")
         return 0
 
+    removed = sorted(existing_urls - seen)
+    added = sorted(seen - existing_urls)
     cfg["ADDITIONAL_SOURCES"] = sources
     tmp = args.config + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
@@ -77,9 +70,11 @@ def main():
         f.write("\n")
     os.replace(tmp, args.config)
     print(
-        f"[inject_sources] 已更新 {args.config}: 外部源 {len(external)} 个 + {os.path.basename(args.sources)} 新增 {added} 个 "
-        f"= {len(sources)} 个源"
+        f"[inject_sources] 已按 {os.path.basename(args.sources)} 重建 {args.config}: "
+        f"{len(sources)} 个源全部 enabled（新增 {len(added)}，移除 {len(removed)}）"
     )
+    for url in removed:
+        print(f"[inject_sources] 移除 {url}")
     return 0
 
 
