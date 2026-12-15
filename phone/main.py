@@ -376,6 +376,10 @@ USE_GLOBAL_MODE = cfg["USE_GLOBAL_MODE"]
 GLOBAL_TOP_N = cfg["GLOBAL_TOP_N"]
 PER_COUNTRY_TOP_N = cfg["PER_COUNTRY_TOP_N"]
 BANDWIDTH_CANDIDATES = cfg["BANDWIDTH_CANDIDATES"]
+BANDWIDTH_COUNTRY_LIMITS = {
+    str(k).upper(): int(v)
+    for k, v in (cfg.get("BANDWIDTH_COUNTRY_LIMITS") or {}).items()
+}
 TCP_PROBES = cfg["TCP_PROBES"]
 MIN_SUCCESS_RATE = cfg["MIN_SUCCESS_RATE"]
 TCP_LATENCY_WEIGHT = cfg["TCP_LATENCY_WEIGHT"]
@@ -1839,10 +1843,14 @@ def main():
         candidates = []
         for country, nodes in country_nodes.items():
             nodes_sorted = sorted(nodes, key=lambda x: (-x[2], x[1]))
-            limit = min(len(nodes_sorted), base_limit)
+            limit = max(base_limit, BANDWIDTH_COUNTRY_LIMITS.get(country, 0))
+            limit = min(len(nodes_sorted), limit)
             for node_str, lat, succ in nodes_sorted[:limit]:
                 candidates.append(node_str)
-        print(f"\n各国家候选池分配：共 {total_countries} 个国家，每国最多 {base_limit} 个候选，总计 {len(candidates)} 个节点进入候选池。")
+        override_text = "，特殊配额：" + "、".join(
+            f"{c}={BANDWIDTH_COUNTRY_LIMITS[c]}" for c in sorted(BANDWIDTH_COUNTRY_LIMITS)
+        ) if BANDWIDTH_COUNTRY_LIMITS else ""
+        print(f"\n各国家候选池分配：共 {total_countries} 个国家，每国最多 {base_limit} 个候选{override_text}，总计 {len(candidates)} 个节点进入候选池。")
 
     if not candidates:
         print("没有候选节点，退出。")
