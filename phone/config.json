@@ -1,5 +1,5 @@
 {
-  "_comment": "Termux 手机部署配置（放在 fork 的 phone/ 目录）。输出写到 data/phone.txt（上游不追踪这个文件，pull upstream 不会冲突）；跑完由 phone/git_sync.sh 提交并推回 fork。默认源 zip.cm.edu.kg（约 7100 条，2 字母国家码）；作者仓库 70 个文件列在后面但 enabled=false —— 它们是 NRT/HKG 这种 3 字母 Colo 标签，main.py 只认 2 字母国家码，会逐条调可用性 API，慢且大量丢节点。",
+  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源：zip.cm.edu.kg 聚合源（约 7100 条，2 字母国家码） + all-sources.txt 里全部 71 个仓库源（全部 enabled=true）。注意：仓库源标签是 NRT/HKG 这种 3 字母 Colo 码，main.py 只认 2 字母国家码，缺国家的会逐条调可用性 API 补查，抓取阶段会明显变慢，且部分节点会因查不到国家被丢弃。输出写 data/phone.txt，跑完由 phone/git_sync.sh 提交并推回 fork。",
   "USE_GLOBAL_MODE": true,
   "GLOBAL_TOP_N": 15,
   "PER_COUNTRY_TOP_N": 1,
@@ -31,283 +31,287 @@
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ak-hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_HKG.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_LAX.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_NRT.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_TPE.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_hkg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/de_9929.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/dm_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/dm_sb.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/dmit_us.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt_my.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/gm_jp.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/hc_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/isif-hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/jti_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/light_tw.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/mis_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/net-hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/net_jp.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/sky-jp.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/sub_58807.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_hkg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_icn.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_nrt.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_sin.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_tpe.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/vh_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/xtom_gen2.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/xtom_jp.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/xtom_sg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_BKK.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_CGK.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_ICN.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_KIX.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_MNL.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_SIN.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/bytevirt_KIX.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/bytevirt_NRT.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/bytevirt_SIN.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/bytevirt_TPE.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/digitalocean_SIN.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt_CGK.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt_HKG.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt_KIX.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt_NRT.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt_SIN.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/isif_NRT.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/isif_SIN.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/xtom_HKG.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/xtom_KIX.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/zouter_HKG.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/zouter_NRT.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/ali_sg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/aws_sg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/cm_sg_1121.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/df_sg_11_11.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt2.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/gm_sg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/jk_sg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/nb_tw.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tx_sg.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/wave_hk.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/wave_tw.txt",
-      "enabled": false
+      "enabled": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fefz/ccffip/main/xtom_jptxt",
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/gcp_tw.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/home_measured_BKK.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/home_measured_FUK.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/home_measured_KIX.txt",
-      "enabled": false
+      "enabled": true
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/wave_sg.txt",
-      "enabled": false
+      "enabled": true
     }
   ],
   "FETCH_MAX_RETRIES": 3,
