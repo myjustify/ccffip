@@ -34,7 +34,7 @@ if [ ! -d phone/vendor/requests ]; then
     tar -xzf openwrt/python-vendor.tar.gz -C phone/vendor
 fi
 
-# 把根目录 all-sources.txt 的全部源注入 phone/config.json 并 enabled（幂等；all-sources.txt 更新后自动跟进）
+# 把 phone/active-sources.txt 的精选源注入 phone/config.json 并 enabled（幂等；精选列表更新后自动跟进）
 python phone/inject_sources.py || echo "[run] inject_sources 失败，沿用现有 config"
 
 termux-wake-lock 2>/dev/null || true
