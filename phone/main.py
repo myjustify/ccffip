@@ -179,6 +179,64 @@ ALPHA3_TO_ALPHA2 = {
     "ZMB": "ZM", "ZWE": "ZW",
 }
 
+# Cloudflare Colo（IATA）→ ISO 3166-1 alpha-2 国家/地区代码
+# 来源：https://github.com/Netrvin/cloudflare-colo-list （locations.json，2026-12-15 快照，共 311 个）
+# 节点标签里的三位码按 Cloudflare Colo 解释，优先于 ISO alpha-3；未命中再回退 ISO alpha-3 / 可用性 API。
+COLO_TO_ALPHA2 = {
+    "AAE": "DZ", "ABJ": "CI", "ABQ": "US", "ACC": "GH", "ADB": "TR", "ADD": "ET",
+    "ADL": "AU", "AGR": "IN", "AIP": "IN", "AKL": "NZ", "AKX": "KZ", "ALA": "KZ",
+    "ALG": "DZ", "AMD": "IN", "AMM": "JO", "AMS": "NL", "ANC": "US", "ARI": "CL",
+    "ARN": "SE", "ARU": "BR", "ASK": "CI", "ASU": "PY", "ATH": "GR", "ATL": "US",
+    "AUS": "US", "BAH": "BH", "BAQ": "CO", "BBI": "IN", "BCN": "ES", "BDQ": "IN",
+    "BEG": "RS", "BEL": "BR", "BEY": "LB", "BGI": "BB", "BGR": "US", "BGW": "IQ",
+    "BKK": "TH", "BLR": "IN", "BNA": "US", "BNE": "AU", "BOD": "FR", "BOG": "CO",
+    "BOM": "IN", "BOS": "US", "BRU": "BE", "BSB": "BR", "BSR": "IQ", "BTS": "SK",
+    "BUD": "HU", "BWN": "BN", "CAI": "EG", "CAW": "BR", "CBR": "AU", "CCU": "IN",
+    "CDG": "FR", "CEB": "PH", "CFC": "BR", "CGB": "BR", "CGK": "ID", "CGP": "BD",
+    "CGY": "PH", "CHC": "NZ", "CJB": "IN", "CLE": "US", "CLO": "CO", "CLT": "US",
+    "CMB": "LK", "CMH": "US", "CNF": "BR", "CNN": "IN", "CNX": "TH", "COK": "IN",
+    "COR": "AR", "CPH": "DK", "CPT": "ZA", "CRK": "PH", "CVG": "US", "CWB": "BR",
+    "CZL": "DZ", "DAC": "BD", "DAD": "VN", "DAR": "TZ", "DEL": "IN", "DEN": "US",
+    "DFW": "US", "DKR": "SN", "DLA": "CM", "DME": "RU", "DMM": "SA", "DOH": "QA",
+    "DPS": "ID", "DTW": "US", "DUB": "IE", "DUR": "ZA", "DUS": "DE", "DXB": "AE",
+    "DYU": "TJ", "EBB": "UG", "EBL": "IQ", "EVN": "AM", "EWR": "US", "EZE": "AR",
+    "FCO": "IT", "FIH": "CD", "FLN": "BR", "FOR": "BR", "FRA": "DE", "FRU": "KG",
+    "FSD": "US", "FUK": "JP", "GBE": "BW", "GDL": "MX", "GEO": "GY", "GIG": "BR",
+    "GND": "GD", "GOT": "SE", "GRU": "BR", "GUA": "GT", "GUM": "GU", "GVA": "CH",
+    "GYD": "AZ", "GYE": "EC", "GYN": "BR", "HAM": "DE", "HAN": "VN", "HBA": "AU",
+    "HEL": "FI", "HFA": "IL", "HKG": "HK", "HNL": "US", "HRE": "ZW", "HYD": "IN",
+    "IAD": "US", "IAH": "US", "ICN": "KR", "IND": "US", "ISB": "PK", "IST": "TR",
+    "ISU": "IQ", "IXC": "IN", "JAI": "IN", "JAX": "US", "JDO": "BR", "JED": "SA",
+    "JHB": "MY", "JIB": "DJ", "JNB": "ZA", "JOG": "ID", "JRG": "IN", "KBP": "UA",
+    "KCH": "MY", "KEF": "IS", "KGL": "RW", "KHH": "TW", "KHI": "PK", "KIN": "JM",
+    "KIX": "JP", "KNU": "IN", "KTM": "NP", "KUL": "MY", "KWI": "KW", "LAD": "AO",
+    "LAS": "US", "LAX": "US", "LCA": "CY", "LED": "RU", "LHE": "PK", "LHR": "GB",
+    "LIM": "PE", "LIS": "PT", "LJU": "SI", "LLK": "AZ", "LLW": "MW", "LOS": "NG",
+    "LPB": "BO", "LUH": "IN", "LUN": "ZM", "LUX": "LU", "LYS": "FR", "MAA": "IN",
+    "MAD": "ES", "MAN": "GB", "MAO": "BR", "MBA": "KE", "MCI": "US", "MCT": "OM",
+    "MDE": "CO", "MEL": "AU", "MEM": "US", "MEX": "MX", "MFM": "MO", "MIA": "US",
+    "MLA": "MT", "MLE": "MV", "MLG": "ID", "MNL": "PH", "MPM": "MZ", "MRS": "FR",
+    "MRU": "MU", "MSP": "US", "MSQ": "BY", "MTY": "MX", "MUC": "DE", "MXP": "IT",
+    "NAG": "IN", "NBO": "KE", "NJF": "IQ", "NOU": "NC", "NQN": "AR", "NQZ": "KZ",
+    "NRT": "JP", "NVT": "BR", "OKA": "JP", "OKC": "US", "OMA": "US", "ORD": "US",
+    "ORF": "US", "ORN": "DZ", "OSL": "NO", "OTP": "RO", "OUA": "BF", "PAT": "IN",
+    "PBH": "BT", "PBM": "SR", "PDX": "US", "PER": "AU", "PHL": "US", "PHX": "US",
+    "PIT": "US", "PMO": "IT", "PMW": "BR", "PNH": "KH", "PNQ": "IN", "POA": "BR",
+    "POS": "TT", "PPT": "PF", "PRG": "CZ", "PTY": "PA", "QRO": "MX", "QWJ": "BR",
+    "RAO": "BR", "RDU": "US", "REC": "BR", "RIC": "US", "RIX": "LV", "RUH": "SA",
+    "RUN": "RE", "SAN": "US", "SAP": "HN", "SAT": "US", "SCL": "CL", "SDQ": "DO",
+    "SEA": "US", "SFO": "US", "SGN": "VN", "SIN": "SG", "SJC": "US", "SJK": "BR",
+    "SJO": "CR", "SJP": "BR", "SJU": "PR", "SKG": "GR", "SKP": "MK", "SLC": "US",
+    "SMF": "US", "SOD": "BR", "SOF": "BG", "SSA": "BR", "STI": "DO", "STL": "US",
+    "STR": "DE", "SUV": "FJ", "SYD": "AU", "TBS": "GE", "TEZ": "IN", "TGU": "HN",
+    "TIA": "AL", "TLH": "US", "TLL": "EE", "TLV": "IL", "TNR": "MG", "TPA": "US",
+    "TPE": "TW", "TUN": "TN", "TXL": "DE", "UDI": "BR", "UDR": "IN", "UIO": "EC",
+    "ULN": "MN", "URT": "TH", "VCP": "BR", "VIE": "AT", "VIX": "BR", "VNO": "LT",
+    "VTE": "LA", "WAW": "PL", "WDH": "NA", "WLG": "NZ", "WRO": "PL", "XAP": "BR",
+    "XNH": "IQ", "YHZ": "CA", "YUL": "CA", "YVR": "CA", "YWG": "CA", "YXE": "CA",
+    "YYC": "CA", "YYZ": "CA", "ZAG": "HR", "ZDM": "PS", "ZRH": "CH",
+}
+
 # 构建两位有效代码集合，用于快速校验
 CODE_SET = set(CN_TO_CODE.values())
 
@@ -523,12 +581,20 @@ def extract_country_code(label):
 
     for token in tokens:
         token_cleaned = re.sub(r'^[\d\s\-_.|#]+', '', token.strip())
-        m3 = re.match(r'^([A-Z]{3})(?![A-Za-z])', token_cleaned)
-        if m3 and m3.group(1) in ALPHA3_TO_ALPHA2:
-            return ALPHA3_TO_ALPHA2[m3.group(1)]
-        m2 = re.match(r'^([A-Z]{2})(?![A-Za-z])', token_cleaned)
-        if m2 and m2.group(1) in CODE_SET:
-            return m2.group(1)
+        m3 = re.match(r'^([A-Za-z]{3})(?![A-Za-z])', token_cleaned)
+        if m3:
+            code3 = m3.group(1).upper()
+            # 节点标签中的三位码优先按 Cloudflare Colo 解释（例如 FRA=德国法兰克福，
+            # 而不是 ISO alpha-3 的法国）；未命中再回退 ISO 三位国家码。
+            if code3 in COLO_TO_ALPHA2:
+                return COLO_TO_ALPHA2[code3]
+            if code3 in ALPHA3_TO_ALPHA2:
+                return ALPHA3_TO_ALPHA2[code3]
+        m2 = re.match(r'^([A-Za-z]{2})(?![A-Za-z])', token_cleaned)
+        if m2:
+            code2 = m2.group(1).upper()
+            if code2 in CODE_SET:
+                return code2
 
     for token in tokens:
         token_cleaned = re.sub(r'^[\d\s\-_.|#]+', '', token)
