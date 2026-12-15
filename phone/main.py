@@ -1725,6 +1725,7 @@ def write_ip_txt(final_nodes, output_file,
                 f.write(line + "\n")
 
 def main():
+    started_at = time.monotonic()
     mode_str = f"全局最优{GLOBAL_TOP_N}个" if USE_GLOBAL_MODE else f"每个国家最优{PER_COUNTRY_TOP_N}个"
     print(f"当前模式：{mode_str}，每个节点测试 {TCP_PROBES} 次 TCP 连接")
     print(f"最低成功率要求：{MIN_SUCCESS_RATE*100:.0f}%")
@@ -1945,6 +1946,17 @@ def main():
     )
 
     sync_to_github()
+
+    elapsed = max(0.0, time.monotonic() - started_at)
+    hours, remainder = divmod(int(elapsed), 3600)
+    minutes, seconds = divmod(remainder, 60)
+    if hours:
+        duration_text = f"{hours} 小时 {minutes} 分 {seconds} 秒"
+    elif minutes:
+        duration_text = f"{minutes} 分 {seconds} 秒"
+    else:
+        duration_text = f"{seconds} 秒"
+    print(f"\n================ 运行结束，总花费时长：{duration_text}（{elapsed:.2f} 秒） ================")
 
 if __name__ == "__main__":
     import atexit
