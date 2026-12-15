@@ -1,15 +1,16 @@
 # phone/ — 在 Android 手机（Termux）上定时跑 main.py 并把结果推回 fork
 
-流程：`cron(每30分钟) → phone/run.sh → python phone/main.py → 写 data/phone.txt → phone/git_sync.sh → commit + push 到 myjustify/ccffip main`
+流程：`cron(每30分钟) → phone/run.sh（先 fetch+rebase 同步 fork → inject_sources.py 注入源 → python phone/main.py） → 写 data/phone.txt → phone/git_sync.sh → commit(data/phone.txt + phone/config.json) + push 到 myjustify/ccffip main`
 
 ## 目录内容
 
 | 文件 | 作用 |
 |---|---|
 | `main.py` | 上游 `main.py` 的副本，**只改了一行**：`Accept-Encoding` 从 `gzip, deflate, br, zstd` 改为 `gzip, deflate`（requests 没装 brotli 时解不开 br，会解析出 0 个节点） |
-| `config.json` | 输出到 `data/phone.txt`；`GITHUB_SYNC_MAX_RETRIES=3`；默认只启用 `zip.cm.edu.kg` 源 |
-| `run.sh` | cron 入口：flock 防重入、解压 vendor、唤醒锁、跑 main.py |
-| `git_sync.sh` | 只 `git add data/phone.txt`，commit → `fetch` → 落后才 `rebase` → `push`；幂等，可补推上次失败提交 |
+| `config.json` | 输出到 `data/phone.txt`；`GITHUB_SYNC_MAX_RETRIES=3`；`ADDITIONAL_SOURCES` = `zip.cm.edu.kg` 聚合源 + 根目录 `all-sources.txt` 全部源（全部 `enabled=true`），由 `inject_sources.py` 每轮自动维护 |
+| `inject_sources.py` | 把根目录 `all-sources.txt` 的全部源注入 `phone/config.json` 的 `ADDITIONAL_SOURCES` 并 `enabled=true`（保留外部聚合源在前、按 URL 去重、幂等；`all-sources.txt` 更新后下一轮自动跟进） |
+| `run.sh` | cron 入口：先 `fetch`+`rebase` 同步 fork → flock 防重入 → 解压 vendor → `inject_sources.py` → 唤醒锁 → 跑 main.py |
+| `git_sync.sh` | 只 `git add data/phone.txt phone/config.json`，commit → `fetch` → 落后才 `rebase` → `push`；幂等，可补推上次失败提交 |
 
 输出写在 `data/phone.txt`（新文件，上游不追踪），所以 `git pull upstream` 不会和上游的 `data/*.txt` 冲突。
 上游若改了根目录 `main.py`，本目录这份不会自动跟着变——需要时手动重新拷贝并重新打那一行补丁。
@@ -52,4 +53,5 @@ crontab -l
 - Android 13+ 首次需要允许 Termux 通知，否则 `termux-wake-lock` 不生效；ColorOS 还要在「设置-应用-Termux-耗电管理」允许后台活动，并在多任务里锁定 Termux。
 - 手机重启后 Termux 不会自启（除非装 Termux:Boot）；重启后手动开一次 Termux，`sv-enable crond` 会让 crond 跟着起来。
 - 日志：`phone/cron.log`；程序自己的日志：`phone/cfnb.log`。
+- 源列表维护：以后增删源只改根目录 `all-sources.txt`，下一轮 `run.sh` 会自动注入并 `enabled`，`git_sync.sh` 会把更新后的 `phone/config.json` 一起提交推送；想立即生效可手动 `python phone/inject_sources.py`。仓库源标签是 `NRT`/`HKG` 这类 3 字母 Colo 码，`main.py` 只认 2 字母国家码，缺国家的会逐条调 API 补查——所以 72 个源全开时单轮明显更慢（约 5–10 分钟），`flock` 会跳过重叠的轮次；嫌慢可把 cron 从 `*/30` 调到 `0 */2`。
 - 和上游同步：`git fetch upstream && git rebase upstream/main`（若没加 upstream 远端：`git remote add upstream https://github.com/fefz/ccffip.git`）。
