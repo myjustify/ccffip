@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 由 phone/main.py 的 sync_to_github() 调用：只提交并推送 data/phone.txt
+# 由 phone/main.py 的 sync_to_github() 调用：只提交并推送 data/phone.txt 与 phone/config.json
 # 幂等：即使上一轮"提交成功但推送失败"，下一轮也会把未推的提交补推上去。
 set -euo pipefail
 
@@ -11,10 +11,11 @@ if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
     git rebase --abort 2>/dev/null || rm -rf .git/rebase-merge .git/rebase-apply
 fi
 
-# 1) 有变化才提交
-if [ -n "$(git status --porcelain -- data/phone.txt 2>/dev/null)" ]; then
-    git add data/phone.txt
-    git commit -q -m "phone: update data/phone.txt $(date '+%Y-%m-%d %H:%M:%S %z')"
+# 1) 有变化才提交（结果文件 + 被 inject_sources.py 更新过的配置）
+CHANGED="$(git status --porcelain -- data/phone.txt phone/config.json 2>/dev/null | awk '{print $2}' | tr '\n' ' ')"
+if [ -n "$CHANGED" ]; then
+    git add data/phone.txt phone/config.json
+    git commit -q -m "phone: update $CHANGED$(date '+%Y-%m-%d %H:%M:%S %z')"
 fi
 
 # 2) 同步远端：只有本地落后时才 rebase；工作区脏先暂存，完成后恢复
