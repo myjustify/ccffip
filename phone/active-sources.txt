@@ -1,9 +1,8 @@
 # phone/ — 精选数据源（2026-12-15）
-# 依据 phone.txt 回溯：保留 zip + 高价值地区源，另保留 cleanip-US 作为美国动态补充。
+# 依据 phone.txt 回溯：保留 zip + 高价值地区源；cleanip-US 与 zip 100% 重复已移除。
 # 想增删源只改这个文件；根目录 all-sources.txt 保留为完整候选池。
 https://zip.cm.edu.kg/all.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_hkg.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/xtom_jp.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_icn.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/df_sg_11_11.txt
-https://cleanip.io/api/cf-best-ip?region=US&count=100&format=txt
