@@ -1,8 +1,8 @@
 {
-  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源由 phone/active-sources.txt 精选维护：zip.cm.edu.kg 聚合源 + tg_shared_nrt/tg_shared_hkg/tg_shared_sin/sub_58807/xtom_jp/tg_shared_icn/evoxt/df_sg_11_11，共 9 个源全部 enabled=true；约 20 秒抓取完，保留全部 72 源约 92.8% 的唯一 IP:PORT。采用按国家优选模式：每个通过检测和测速的国家保留 1 个最优节点，BANDWIDTH_CANDIDATES=300，让小国家也有机会进入测速，避免全局 Top15 被港日新占满。phone/main.py 已内置 311 个 Cloudflare Colo→两位国家码映射；无标签节点 API 补查失败后按文件名末尾 _cc/-cc 推断，再不行标 UNKNOWN，不再丢弃。输出写 data/phone.txt，跑完由 phone/git_sync.sh 提交并推回 fork。",
+  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源由 phone/active-sources.txt 精选维护：zip.cm.edu.kg 聚合源 + tg_shared_nrt/tg_shared_hkg/tg_shared_sin/sub_58807/xtom_jp/tg_shared_icn/evoxt/df_sg_11_11，共 9 个源全部 enabled=true；约 20 秒抓取完，保留全部 72 源约 92.8% 的唯一 IP:PORT。采用按国家优选模式：每个通过检测和测速的国家保留 3 个最优节点，BANDWIDTH_CANDIDATES=300，让小国家也有机会进入测速，避免全局 Top15 被港日新占满。phone/main.py 已内置 311 个 Cloudflare Colo→两位国家码映射；无标签节点 API 补查失败后按文件名末尾 _cc/-cc 推断，再不行标 UNKNOWN，不再丢弃。输出写 data/phone.txt，跑完由 phone/git_sync.sh 提交并推回 fork。",
   "USE_GLOBAL_MODE": false,
   "GLOBAL_TOP_N": 15,
-  "PER_COUNTRY_TOP_N": 1,
+  "PER_COUNTRY_TOP_N": 3,
   "BANDWIDTH_CANDIDATES": 300,
   "TCP_PROBES": 1,
   "MIN_SUCCESS_RATE": 1.0,
