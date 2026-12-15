@@ -11,6 +11,14 @@ export PYTHONUNBUFFERED=1
 
 REPO_DIR="$HOME/ccffip"
 cd "$REPO_DIR" || exit 1
+
+# 每轮先同步 fork（拿最新的 config / 脚本 / 上游数据）；失败不影响本次运行
+if git fetch -q origin main 2>/dev/null; then
+    if [ "$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)" -gt 0 ]; then
+        git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+    fi
+fi
+
 mkdir -p phone data
 
 # 同一时刻只允许一个实例
