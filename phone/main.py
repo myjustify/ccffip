@@ -616,15 +616,15 @@ def extract_country_code(label):
     return None
 
 
-def _parse_json_nodes(data):
+def _parse_json_nodes(data, fallback_country=None):
     nodes = []
     if isinstance(data, list):
         for item in data:
-            nodes.extend(_parse_json_nodes(item))
+            nodes.extend(_parse_json_nodes(item, fallback_country))
     elif isinstance(data, dict):
         for key in ('nodes', 'data', 'result', 'list'):
             if key in data and isinstance(data[key], list):
-                nodes.extend(_parse_json_nodes(data[key]))
+                nodes.extend(_parse_json_nodes(data[key], fallback_country))
                 break
         ip = data.get('ip') or data.get('host')
         port = data.get('port')
@@ -632,7 +632,7 @@ def _parse_json_nodes(data):
         if ip and port and code:
             nodes.append(f"{ip}:{port}#{code.upper()}")
     elif isinstance(data, str):
-        nodes.extend(_parse_text_nodes(data))
+        nodes.extend(_parse_text_nodes(data, fallback_country))
     return nodes
 
 
@@ -682,7 +682,15 @@ def _resolve_countries_batch(ipports):
     return results
 
 
-def _parse_text_nodes(text):
+def _infer_country_from_url(url):
+    """从源文件名末尾的 _cc / -cc 推断国家码，例如 dm_hk.txt→HK、evoxt_my.txt→MY。"""
+    name = os.path.basename(url.split('?', 1)[0].split('#', 1)[0])
+    stem = name.rsplit('.', 1)[0] if '.' in name else name
+    token = re.split(r'[_-]', stem)[-1].upper()
+    return token if len(token) == 2 and token in CODE_SET else None
+
+
+def _parse_text_nodes(text, fallback_country=None):
     nodes = []
     pending = []
 
@@ -716,16 +724,22 @@ def _parse_text_nodes(text):
             pending.append(ipport)
 
     if pending:
-        print(f"{len(pending)} 个节点未能识别或缺少国家，通过可用性检测 API 查询国家...")
+        print(f"{len(pending)} 个节点未能识别或缺少国家，通过可用性检测 API 查询国家（失败后使用回退标签）...")
         resolved = _resolve_countries_batch(pending)
+        fallback_label = fallback_country or "UNKNOWN"
+        fallback_count = 0
         for ipport, code in resolved.items():
-            if code:
-                nodes.append(f"{ipport}#{code}")
+            if not code:
+                code = fallback_label
+                fallback_count += 1
+            nodes.append(f"{ipport}#{code}")
+        if fallback_count:
+            print(f"{fallback_count} 个节点 API 未返回国家，已回退为 {fallback_label}")
 
     return nodes
 
 
-def parse_adaptive(text):
+def parse_adaptive(text, fallback_country=None):
     text = text.strip()
     if not text:
         return []
@@ -733,11 +747,11 @@ def parse_adaptive(text):
     if text.startswith('{') or text.startswith('['):
         try:
             data = json.loads(text)
-            return _parse_json_nodes(data)
+            return _parse_json_nodes(data, fallback_country)
         except (json.JSONDecodeError, Exception):
             pass
 
-    return _parse_text_nodes(text)
+    return _parse_text_nodes(text, fallback_country)
 
 
 def fetch_additional_source(url):
@@ -750,7 +764,8 @@ def fetch_additional_source(url):
             headers = {"Accept-Encoding": "gzip, deflate"}
             resp = requests.get(url, timeout=(FETCH_CONNECT_TIMEOUT, FETCH_TIMEOUT), headers=headers)
             resp.raise_for_status()
-            nodes = parse_adaptive(resp.text)
+            fallback_country = _infer_country_from_url(url)
+            nodes = parse_adaptive(resp.text, fallback_country)
             print(f"从 {url} 解析出 {len(nodes)} 个节点。")
             return nodes
         except Exception as e:
