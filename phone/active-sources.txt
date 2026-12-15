@@ -1,6 +1,6 @@
 # phone/ — 精选数据源（2026-12-15）
 # 选择依据：节点量、近 30 天更新频率、与 zip 聚合源的重复率、国家覆盖。
-# 这 9 个源顺序抓取约 20 秒；与全部 72 源相比，保留约 92.8% 的唯一 IP:PORT。
+# 前 10 个源约 20 秒；末尾 cleanip.io 美国精选接口约 0.5–30 秒、返回约 100 个美国节点（动态）。
 # 想增删源只改这个文件；根目录 all-sources.txt 保留为完整候选池。
 https://zip.cm.edu.kg/all.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_nrt.txt
@@ -12,3 +12,4 @@ https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_icn.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/evoxt.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/df_sg_11_11.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/dmit_us.txt
+https://cleanip.io/api/cf-best-ip?region=US&count=100&format=txt
