@@ -59,13 +59,14 @@ git log --oneline -2
 
 # 5. 装 cron（装完 termux-services 后把 Termux 完全退出重开一次，让 runit 生效）
 ( crontab -l 2>/dev/null | grep -v 'ccffip/phone/run.sh'; \
-  echo '*/30 * * * * /data/data/com.termux/files/home/ccffip/phone/run.sh >> /data/data/com.termux/files/home/ccffip/phone/cron.log 2>&1' ) | crontab -
+  echo '0 */3 * * * /data/data/com.termux/files/home/ccffip/phone/run.sh >> /data/data/com.termux/files/home/ccffip/phone/cron.log 2>&1' ) | crontab -
 sv-enable crond
 sv up crond
 crontab -l
 ```
 
-手动触发一次 cron 环境验证：`sv status crond`，然后等下一个整点/半点，或直接 `bash ~/ccffip/phone/run.sh >> ~/ccffip/phone/cron.log 2>&1`。
+定时任务每 3 小时执行一次（每天 00:00、03:00、06:00、09:00、12:00、15:00、18:00、21:00）。
+手动触发一次 cron 环境验证：`sv status crond`，然后等下一个 3 小时整点，或直接 `bash ~/ccffip/phone/run.sh >> ~/ccffip/phone/cron.log 2>&1`。
 
 ## 注意
 
