@@ -1,9 +1,12 @@
 {
-  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源由 phone/active-sources.txt 精选维护：zip.cm.edu.kg 聚合源 + tg_shared_nrt/tg_shared_hkg/tg_shared_sin/sub_58807/xtom_jp/tg_shared_icn/evoxt/df_sg_11_11，共 9 个源全部 enabled=true；约 20 秒抓取完，保留全部 72 源约 92.8% 的唯一 IP:PORT。采用按国家优选模式：每个通过检测和测速的国家保留 3 个最优节点；带宽测速候选 220 个（约每国 4 个）、并发 8、单节点 0.5MB/4 秒，缩短测速阶段耗时的同时保留小国家入选机会。phone/main.py 已内置 311 个 Cloudflare Colo→两位国家码映射；无标签节点 API 补查失败后按文件名末尾 _cc/-cc 推断，再不行标 UNKNOWN，不再丢弃。输出写 data/phone.txt，跑完由 phone/git_sync.sh 提交并推回 fork。",
+  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源由 phone/active-sources.txt 维护：zip 聚合源 + 仓库精选源（含 dmit_us） + cleanip.io 美国精选，共 11 个源全部 enabled=true。采用按国家优选模式：每国保留 3 个最优节点；带宽测速基础候选 220 个（约每国 4 个），US 单独给 12 个测速候选以提高找到快速美国节点的概率；并发 8、单节点 0.5MB/4 秒。phone/main.py 已内置 311 个 Cloudflare Colo→两位国家码映射；无标签节点回退 UNKNOWN。输出写 data/phone.txt，由 phone/git_sync.sh 提交并推回 fork。",
   "USE_GLOBAL_MODE": false,
   "GLOBAL_TOP_N": 15,
   "PER_COUNTRY_TOP_N": 3,
   "BANDWIDTH_CANDIDATES": 220,
+  "BANDWIDTH_COUNTRY_LIMITS": {
+    "US": 12
+  },
   "TCP_PROBES": 1,
   "MIN_SUCCESS_RATE": 1.0,
   "TCP_LATENCY_WEIGHT": 0.0,
@@ -59,6 +62,14 @@
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/df_sg_11_11.txt",
+      "enabled": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fefz/ccffip/main/dmit_us.txt",
+      "enabled": true
+    },
+    {
+      "url": "https://cleanip.io/api/cf-best-ip?region=US&count=100&format=txt",
       "enabled": true
     }
   ],
