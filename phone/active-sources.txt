@@ -11,3 +11,4 @@ https://raw.githubusercontent.com/fefz/ccffip/main/xtom_jp.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_icn.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/evoxt.txt
 https://raw.githubusercontent.com/fefz/ccffip/main/df_sg_11_11.txt
+https://raw.githubusercontent.com/fefz/ccffip/main/dmit_us.txt
