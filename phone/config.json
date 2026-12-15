@@ -1,5 +1,5 @@
 {
-  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源由 phone/active-sources.txt 精选维护：zip.cm.edu.kg 聚合源 + tg_shared_nrt/tg_shared_hkg/tg_shared_sin/sub_58807/xtom_jp/tg_shared_icn，共 7 个源全部 enabled=true；约 18 秒抓取完，保留全部 72 源约 90.8% 的唯一 IP:PORT。phone/main.py 已内置 311 个 Cloudflare Colo→两位国家码映射；无标签节点 API 补查失败后按文件名末尾 _cc/-cc 推断，再不行标 UNKNOWN，不再丢弃。输出写 data/phone.txt，跑完由 phone/git_sync.sh 提交并推回 fork。",
+  "_comment": "Termux 手机部署配置（fork 的 phone/ 目录）。数据源由 phone/active-sources.txt 精选维护：zip.cm.edu.kg 聚合源 + tg_shared_nrt/tg_shared_hkg/tg_shared_sin/sub_58807/xtom_jp/tg_shared_icn/evoxt/df_sg_11_11，共 9 个源全部 enabled=true；约 20 秒抓取完，保留全部 72 源约 92.8% 的唯一 IP:PORT。phone/main.py 已内置 311 个 Cloudflare Colo→两位国家码映射；无标签节点 API 补查失败后按文件名末尾 _cc/-cc 推断，再不行标 UNKNOWN，不再丢弃。输出写 data/phone.txt，跑完由 phone/git_sync.sh 提交并推回 fork。",
   "USE_GLOBAL_MODE": true,
   "GLOBAL_TOP_N": 15,
   "PER_COUNTRY_TOP_N": 1,
@@ -51,6 +51,14 @@
     },
     {
       "url": "https://raw.githubusercontent.com/fefz/ccffip/main/tg_shared_icn.txt",
+      "enabled": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fefz/ccffip/main/evoxt.txt",
+      "enabled": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/fefz/ccffip/main/df_sg_11_11.txt",
       "enabled": true
     }
   ],
