@@ -18,7 +18,7 @@
 
 ```sh
 # 1. 基础依赖
-pkg update -y && pkg install -y python curl git openssh cronie termux-services
+pkg update -y && pkg install -y python curl git openssh cronie termux-services util-linux
 
 # 2. 克隆自己的 fork
 cd ~ && git clone https://github.com/myjustify/ccffip.git
