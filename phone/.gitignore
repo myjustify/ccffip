@@ -1,0 +1,7 @@
+vendor/
+cfnb.log
+cron.log
+.run.lock
+ipinfo_cache.txt
+__pycache__/
+*.pyc
