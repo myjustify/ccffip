@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# 定时任务入口：加锁 -> 确保 vendor 依赖存在 -> 跑 main.py -> 释放唤醒锁
-# 由 crond 每 30 分钟调用一次；也可手动执行做测试。
+# 定时任务入口：加锁 -> 确保 vendor 依赖存在 -> 跑 main.py -> 保持唤醒锁
+# 由 crond 每 3 小时调用一次；也可手动执行做测试。
 set -uo pipefail
 
 PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
@@ -44,5 +44,5 @@ python phone/main.py
 rc=$?
 echo "===== [$(date '+%F %T')] 结束 rc=$rc ====="
 
-termux-wake-unlock 2>/dev/null || true
+# 不释放唤醒锁：保持 termux-wake-lock 常驻，避免息屏后 cron 被挂起
 exit $rc
