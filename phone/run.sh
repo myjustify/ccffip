@@ -12,11 +12,19 @@ export PYTHONUNBUFFERED=1
 REPO_DIR="$HOME/ccffip"
 cd "$REPO_DIR" || exit 1
 
-# 每轮先同步 fork（拿最新的 config / 脚本 / 上游数据）；失败不影响本次运行
-if git fetch -q origin main 2>/dev/null; then
-    if [ "$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)" -gt 0 ]; then
-        git rebase -q origin/main 2>/dev/null || git rebase --abort 2>/dev/null || true
+# 每轮先同步 fork（拿最新的 config / 脚本 / 上游数据）；失败不中断，但会明确提示
+if git fetch -q origin main; then
+    _behind="$(git rev-list --count HEAD..origin/main 2>/dev/null || echo 0)"
+    if [ "${_behind:-0}" -gt 0 ]; then
+        if git rebase -q --autostash origin/main; then
+            echo "[run] 已同步远端 ${_behind} 个新提交（$(git rev-parse --short HEAD)）"
+        else
+            git rebase --abort 2>/dev/null || true
+            echo "[run] rebase 失败（工作区有冲突改动），本轮沿用本地代码，请手动处理"
+        fi
     fi
+else
+    echo "[run] git fetch 失败，本轮沿用本地代码（可能落后远端，检查网络）"
 fi
 
 mkdir -p phone data
