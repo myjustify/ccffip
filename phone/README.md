@@ -1,6 +1,6 @@
 # phone/ — 在 Android 手机（Termux）上定时跑 main.py 并把结果推回 fork
 
-流程：`cron(每30分钟) → phone/run.sh（先 fetch+rebase 同步 fork → inject_sources.py 注入源 → python phone/main.py） → 写 data/phone.txt → phone/git_sync.sh → commit(data/phone.txt + phone/config.json) + push 到 myjustify/ccffip main`
+流程：`cron(每3小时，0 */3 * * *) → phone/run.sh（先 fetch+rebase 同步 fork → inject_sources.py 注入源 → python phone/main.py） → 写 data/phone.txt → phone/git_sync.sh → commit(data/phone.txt + phone/config.json) + push 到 myjustify/ccffip main`
 
 ## 目录内容
 
@@ -32,6 +32,8 @@
 9 个源顺序抓取约 **20 秒**；去重后共 **8698 个唯一 IP:PORT**，相当于全部 72 源合并后 **9377 个唯一节点的 92.8%**。想进一步扩大覆盖可继续从 `all-sources.txt` 里挑，或直接把它加回 `active-sources.txt`。
 
 输出写在 `data/phone.txt`（新文件，上游不追踪），所以 `git pull upstream` 不会和上游的 `data/*.txt` 冲突。
+
+输出格式：每行 `IP:PORT#国家码-序号`，序号按国家独立编号（如 `#JP-1`、`#JP-2`），由 `main.py` 的 `write_ip_txt()` 生成。
 上游若改了根目录 `main.py`，本目录这份不会自动跟着变——需要时手动重新拷贝并重新打这三处补丁（压缩头 + Colo 映射 + 无标签回退）。
 
 ## 手机一次性准备
