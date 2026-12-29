@@ -1707,12 +1707,19 @@ def write_ip_txt(final_nodes, output_file,
                  perline_enabled, perline_text,
                  speed_map=None, latency_map=None,
                  http_latency_map=None, http_jitter_map=None):
+    # 按国家给 #标签 追加序号：JP -> JP-1、JP-2 …（每个国家独立从 1 开始）
+    tag_counters = {}
     with open(output_file, "w", encoding="utf-8") as f:
         if header_enabled:
             for line in header_lines:
                 f.write(line + "\n")
         for node in final_nodes:
-            line = node
+            if "#" in node:
+                base, tag = node.split("#", 1)
+                tag_counters[tag] = tag_counters.get(tag, 0) + 1
+                line = f"{base}#{tag}-{tag_counters[tag]}"
+            else:
+                line = node
             if IP_TXT_SHOW_BANDWIDTH and speed_map and node in speed_map:
                 line += f" {speed_map[node]:.2f} Mbps"
             if IP_TXT_SHOW_HTTP_LATENCY and http_latency_map and node in http_latency_map:
